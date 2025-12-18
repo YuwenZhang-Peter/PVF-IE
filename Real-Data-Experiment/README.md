@@ -54,7 +54,7 @@ python3 pipeline_cervical_cancer.py
 
         -   Evaluate models on external test sets
 
-        -   Test **10 different perturbation levels** (σ values): -
+        -   Test **10 different perturbation levels** (σ values):
             `[0.000001, 0.00001, 0.0001, 0.001, 0.01, 0.1, 0.2, 0.3, 0.4, 0.5]`
 
 **Output:**
@@ -166,7 +166,7 @@ python3 create_comparison_visualization.py
 
 -   Creates two types of visualizations for each dataset:
 
-    -   1\. **Best Performance Chart**: Shows the optimal σ for each
+    -   **Best Performance Chart**: Shows the optimal σ for each
         metric with stacked bar chart 2.
 
     -   **Difference Line Chart**: Plots performance difference (PVF -
