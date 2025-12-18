@@ -167,7 +167,7 @@ python3 create_comparison_visualization.py
 -   Creates two types of visualizations for each dataset:
 
     -   **Best Performance Chart**: Shows the optimal σ for each
-        metric with stacked bar chart 2.
+        metric with stacked bar chart
 
     -   **Difference Line Chart**: Plots performance difference (PVF -
         Traditional) across all σ levels
