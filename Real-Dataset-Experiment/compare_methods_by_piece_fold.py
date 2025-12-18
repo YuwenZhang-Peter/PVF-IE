@@ -7,10 +7,11 @@ across different metrics and variance levels.
 import pandas as pd
 import numpy as np
 
-def load_data():
-    """Load the compiled variance results"""
-    df = pd.read_csv('cervical_cancer_variance_results_compiled.csv')
-    print(f"Loaded {len(df)} results from {df['variance'].nunique()} variance levels")
+def load_data(dataset_name):
+    """Load the compiled variance results for a specific dataset"""
+    filename = f'{dataset_name}_variance_results_compiled.csv'
+    df = pd.read_csv(filename)
+    print(f"Loaded {len(df)} results from {df['variance'].nunique()} variance levels for {dataset_name}")
     return df
 
 def extract_metric_from_evaluation_type(evaluation_type):
@@ -206,17 +207,20 @@ def create_detailed_analysis(results_df):
         for variance, consistency in consistency_by_variance.items():
             print(f"    Variance {variance}: {consistency:.2%}")
 
-def main():
-    """Main function"""
+def process_dataset(dataset_name):
+    """Process a single dataset"""
+    print(f"\n{'='*80}")
+    print(f"PROCESSING {dataset_name.upper().replace('_', ' ')}")
+    print(f"{'='*80}\n")
     
     print("Loading compiled variance results...")
-    df = load_data()
+    df = load_data(dataset_name)
     
     print("Comparing new vs old method performance...")
     results_df = compare_methods_by_piece_fold(df)
     
     # Save the comparison results
-    output_file = "method_comparison_by_piece_fold.csv"
+    output_file = f"{dataset_name}_method_comparison_by_piece_fold.csv"
     results_df.to_csv(output_file, index=False)
     print(f"\nComparison results saved to: {output_file}")
     
@@ -227,12 +231,42 @@ def main():
     create_detailed_analysis(results_df)
     
     print(f"\n{'='*80}")
-    print("COMPARISON COMPLETE!")
+    print(f"{dataset_name.upper().replace('_', ' ')} COMPARISON COMPLETE!")
     print(f"{'='*80}")
     print(f"Output file: {output_file}")
     print(f"Total comparisons: {len(results_df)}")
     print(f"Columns: piece, fold, metric, variance, comparison_result, new_best, old_best, difference")
     print(f"Comparison result: 0=old better, 1=tie, 2=new better")
+    print(f"{'='*80}")
+
+def main():
+    """Main function"""
+    
+    # List of datasets to process
+    datasets = ['breast_cancer', 'cervical_cancer']
+    
+    print("="*80)
+    print("METHOD COMPARISON SCRIPT")
+    print("="*80)
+    print(f"Will process {len(datasets)} datasets: {', '.join(datasets)}")
+    print("="*80)
+    
+    # Process each dataset
+    for dataset in datasets:
+        try:
+            process_dataset(dataset)
+        except FileNotFoundError:
+            print(f"\n⚠️  Warning: Could not find data file for {dataset}")
+            print(f"    Expected file: {dataset}_variance_results_compiled.csv")
+            print(f"    Skipping this dataset...\n")
+            continue
+        except Exception as e:
+            print(f"\n❌ Error processing {dataset}: {str(e)}")
+            print(f"    Skipping this dataset...\n")
+            continue
+    
+    print(f"\n{'='*80}")
+    print("ALL DATASETS PROCESSED!")
     print(f"{'='*80}")
 
 if __name__ == "__main__":
